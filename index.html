@@ -8,11 +8,11 @@
     />
     <meta name="robots" content="noindex,nofollow" />
     <meta name="theme-color" content="#111111" />
-    <title>BRONX — барбершоп на Камчатке • Концепт V1.4</title>
+    <title>BRONX — барбершоп на Камчатке • Концепт V1.5</title>
     <link rel="icon" href="./logo.webp" />
     <link rel="preload" as="image" href="./hero.webp" />
-    <script type="module" crossorigin src="./bronx.js"></script>
-    <link rel="stylesheet" crossorigin href="./index.css">
+    <script type="module" crossorigin src="./bronx.js?v=1.5"></script>
+    <link rel="stylesheet" crossorigin href="./index.css?v=1.5">
   </head>
   <body>
     <header>
@@ -82,9 +82,40 @@
             <h2>Услуги и цены</h2>
             <div class="cities"></div>
           </div>
-          <div class="filters" aria-label="Категории услуг"></div>
+          <div class="tools">
+            <div
+              class="filters"
+              role="group"
+              aria-label="Категории услуг"
+            ></div>
+            <div class="search">
+              <i data-icon="search"></i>
+              <input
+                id="query"
+                type="search"
+                autocomplete="off"
+                placeholder="Услуга или мастер"
+                aria-label="Найти услугу или мастера"
+                aria-controls="prices"
+              />
+              <button id="clear" hidden aria-label="Очистить поиск">
+                <i data-icon="cross"></i>
+              </button>
+            </div>
+          </div>
+          <div id="results" role="status"></div>
           <div id="prices"></div>
-          <button id="expand" class="btn outline"></button>
+          <button
+            id="expand"
+            class="btn outline"
+            aria-controls="prices"
+          ></button>
+          <p class="source">
+            Цены на 30 декабря 2026 года. Свободное время и итоговую стоимость
+            проверьте в
+            <a id="source" target="_blank" rel="noopener noreferrer">YCLIENTS</a
+            >.
+          </p>
         </div>
       </section>
       <section id="about" class="wrap block">
@@ -151,7 +182,7 @@
     </main>
     <footer class="wrap">
       BRONX • Камчатка
-      <small>Дизайн-концепт V1.4 · Неофициальная демоверсия</small
+      <small>Дизайн-концепт V1.5 · Неофициальная демоверсия</small
       ><a href="#home">Наверх ↑</a>
     </footer>
     <dialog id="booking" aria-labelledby="modal-title">
@@ -160,7 +191,7 @@
     </dialog>
     <dialog id="photo" aria-label="Галерея BRONX">
       <button class="close" aria-label="Закрыть" autofocus>×</button
-      ><img alt="" />
+      ><img src="./t56.webp" alt="За работой" />
       <div>
         <button data-step="-1" aria-label="Предыдущее фото">←</button
         ><span></span
