@@ -1,0 +1,34 @@
+name: YCLIENTS catalog
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/yclients.yml', 'sync-catalog.mjs']
+permissions:
+  contents: write
+  pages: write
+concurrency: bronx-catalog
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.66.1
+      - run: node sync-catalog.mjs
+      - name: Publish validated catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git add -- bronx-catalog.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update BRONX catalog from YCLIENTS'
+            git -c credential.helper='!gh auth git-credential' push origin HEAD:main
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
