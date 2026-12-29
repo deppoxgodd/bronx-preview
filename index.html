@@ -8,7 +8,7 @@
     />
     <meta name="robots" content="noindex,nofollow" />
     <meta name="theme-color" content="#111111" />
-    <title>BRONX — барбершоп на Камчатке • Концепт V1.2</title>
+    <title>BRONX — барбершоп на Камчатке • Концепт V1.3</title>
     <link rel="icon" href="./logo.webp" />
     <link rel="preload" as="image" href="./hero.webp" />
     <script type="module" crossorigin src="./bronx.js"></script>
@@ -61,11 +61,7 @@
             >Барбершоп на Камчатке
           </div>
           <h1 class="word" aria-label="Бронкс">
-            <img src="./brush.svg" alt="Бронкс" width="600" height="256" /><span
-              class="razor"
-              aria-hidden="true"
-            ></span
-            ><i class="tool-anchor" aria-hidden="true"></i>
+            <img src="./lettering.svg" alt="Бронкс" width="600" height="256" />
           </h1>
           <p>Мужские стрижки и оформление бороды</p>
           <div class="actions">
@@ -97,49 +93,8 @@
             <div class="cities"></div>
           </div>
           <div class="filters" aria-label="Категории услуг"></div>
-          <div class="prices-layout">
-            <div class="art">
-              <div class="cut">
-                <img
-                  class="face"
-                  src="./clean.webp"
-                  width="1254"
-                  height="1254"
-                  alt="Ровный контур бороды после бритья"
-                />
-                <img
-                  class="lather"
-                  src="./foam.webp"
-                  width="1254"
-                  height="1254"
-                  alt=""
-                />
-                <button
-                  class="replay"
-                  type="button"
-                  aria-label="Повторить бритьё"
-                  hidden
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    width="17"
-                    height="17"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 10a8 8 0 1 1 1 7 M4 3v7h7" />
-                  </svg>
-                  Повторить
-                </button>
-              </div>
-            </div>
-            <div>
-              <div id="prices"></div>
-              <button id="expand" class="btn outline"></button>
-            </div>
-          </div>
+          <div id="prices"></div>
+          <button id="expand" class="btn outline"></button>
         </div>
       </section>
       <section id="about" class="wrap block">
@@ -163,7 +118,6 @@
             >Выбрать мастера <i data-icon="down"></i
           ></a>
         </div>
-        <i class="tool-anchor" aria-hidden="true"></i>
       </section>
       <section id="team" class="paper block">
         <div class="wrap">
@@ -177,7 +131,6 @@
       <section id="gallery" class="block wrap">
         <div class="section-top">
           <h2>Внутри BRONX</h2>
-          <i class="tool-anchor" aria-hidden="true"></i>
         </div>
         <div class="gallery"></div>
         <div class="film"></div>
@@ -198,11 +151,7 @@
       <section id="final" class="block">
         <div class="wrap">
           <div class="word" aria-label="Бронкс">
-            <img src="./brush.svg" alt="Бронкс" width="600" height="256" /><span
-              class="razor"
-              aria-hidden="true"
-            ></span
-            ><i class="tool-anchor" aria-hidden="true"></i>
+            <img src="./lettering.svg" alt="Бронкс" width="600" height="256" />
           </div>
           <button data-book class="btn primary">
             Записаться <i data-icon="out"></i>
@@ -212,7 +161,7 @@
     </main>
     <footer class="wrap">
       BRONX • Камчатка
-      <small>Дизайн-концепт V1.2 · Неофициальная демоверсия</small
+      <small>Дизайн-концепт V1.3 · Неофициальная демоверсия</small
       ><a href="#home">Наверх ↑</a>
     </footer>
     <dialog id="booking" aria-labelledby="modal-title">
@@ -228,6 +177,38 @@
         ><button data-step="1" aria-label="Следующее фото">→</button>
       </div>
     </dialog>
-    <canvas id="scene" aria-hidden="true"></canvas>
+    <div id="transition" hidden aria-hidden="true">
+      <div class="instrument">
+        <canvas id="scene" hidden></canvas>
+        <svg viewBox="-4.25 -4.25 8.5 8.5" id="fallback">
+          <defs>
+            <linearGradient id="steel" x2="0.9" y2="0.4">
+              <stop stop-color="#888" />
+              <stop offset=".25" stop-color="#fff" />
+              <stop offset=".48" stop-color="#858585" />
+              <stop offset=".74" stop-color="#fff" />
+              <stop offset="1" stop-color="#aaa" />
+            </linearGradient>
+          </defs>
+          <g id="spin" fill="url(#steel)">
+            <path
+              d="M-3.54 -.12H.1 Q1.8 -.32 1.65 .23 Q1.5 .02 1 .09 L-.85 .21 L-1.05 .54 H-3.4 Q-3.54 .54-3.54 .38Z"
+            />
+            <path d="M-3.54 0H-1.1" stroke="#333" stroke-width=".025" />
+            <g id="hinge">
+              <path
+                d="M0 .24 Q2 .01 3.64 .04 C4.12 .03 4.12 -.6 3.66 -.66 Q2 -.77 0 -.22 C-.32 -.18 -.32 .24 0 .24Z"
+                fill="#222"
+                stroke="url(#steel)"
+                stroke-width=".035"
+              />
+              <circle r=".105" />
+              <circle cx="3.7" cy="-.31" r=".074" />
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="destination"><span></span><i></i></div>
+    </div>
   </body>
 </html>
